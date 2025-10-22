@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить пост</title>
+</head>
+<body>
+<h1>➕ Добавить пост</h1>
+<form action="" method="post" enctype="multipart/form-data">
+    <label>Заголовок:</label>
+    <input type="text" name="title" required><br>
+    <label>Текст:</label>
+    <textarea name="content" required></textarea><br>
+    <label>Изображение:</label>
+    <input type="file" name="image" required><br>
+    <button type="submit">Добавить</button>
+</form>
+<br>
+<a href="{{ url_for('post.index') }}">⬅ Назад</a>
+</body>
+</html>

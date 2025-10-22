@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Ravens of Thor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1>⚡ Вороны Тора</h1>
+  <h1>⚡ Добро пожаловать, {{ player }} ⚡</h1>
+
+  <div class="raven-container">
+    <video autoplay loop muted playsinline>
+      <source src="{{ url_for('static', filename='video/raven2.mp4') }}" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+      <a href="{{ url_for('index') }}" class="btn-next">⚡ Raven ⚡</a>
+      <a href="{{ url_for('about') }}" class="btn-next">⚡ About ⚡</a>
+  </div>
+</body>
+</html>

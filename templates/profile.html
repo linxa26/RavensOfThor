@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой профиль</title>
+</head>
+<body>
+    <h1>Привет, {{ current_user.username }}!</h1>
+
+    <h2>Загрузить фото:</h2>
+    <form action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br>
+        <input type="text" name="caption" placeholder="Введите описание фото"><br>
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <h2>Мои фотографии:</h2>
+    {% for image in user_images %}
+        <div>
+            <img src="{{ url_for('static', filename='uploads/' + image.filename) }}" width="300">
+            <p>{{ image.caption }}</p>
+            <a href="{{ url_for('delete_image', image_id=image.id) }}">Удалить</a>
+        </div>
+    {% endfor %}
+
+    <br>
+    <a href="{{ url_for('logout') }}">Выйти</a> | <a href="{{ url_for('index') }}">На главную</a>
+</body>
+</html>
